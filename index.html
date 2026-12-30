@@ -744,7 +744,7 @@ body:has(dialog[open]){overflow:hidden}
 </div>
 <p hidden="" id="track-message" role="status"></p>
 
-    <a class="text-link" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=7MCN_gCAu30&amp;t=35s" target="_blank"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" fill="currentColor" stroke="none"/></svg>Listen on YouTube</a>
+    <a class="text-link" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=7MCN_gCAu30" target="_blank"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" fill="currentColor" stroke="none"/></svg>Listen on YouTube</a>
  </div>
 </header>
 <main>
@@ -1335,7 +1335,7 @@ pan.addEventListener('touchend',e=>{
 },{passive:true});
 
 /* YouTube soundtrack */
-const BG_VIDEO_ID='7MCN_gCAu30',BG_START=35;
+const BG_VIDEO_ID='7MCN_gCAu30',BG_START=0;
 const playButton=$('#track-toggle'),muteButton=$('#track-mute'),level=$('#track-volume'),seek=$('#track-position'),message=$('#track-message');
 let player,ready=false,playing=false,wanted=true,previousLevel=20;
 const clock=s=>Math.floor(s/60)+':'+count(Math.floor(s%60));
