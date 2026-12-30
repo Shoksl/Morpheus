@@ -697,6 +697,29 @@ body:has(dialog[open]){overflow:hidden}
 #look-two .heading-group{container-type:inline-size;min-width:0}
 #look-two #outfit-title{font-size:min(3.4rem,10.2cqw);white-space:nowrap}
 @media(max-width:700px){#look-two.outfit{padding-top:30px}}
+
+/* Feather both edges of each circular outline at the rendered size. */
+.round,.play-link span,.film-control .gif-ring{position:relative}
+:where(.corner,.round,.mood-arrow,.movie-button,.play-link span,.film-control .gif-ring){
+  border-color:transparent!important;
+  --rim:#ffffff73;
+}
+:where(.corner,.round,.mood-arrow,.movie-button,.play-link span,.film-control .gif-ring)::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  background-color:var(--rim);
+  --edge:radial-gradient(circle closest-side,transparent calc(100% - 2.25px),
+    #000b calc(100% - 1.4px),#000 calc(100% - 1.05px),
+    #000b calc(100% - .7px),transparent 100%);
+  -webkit-mask-image:var(--edge);mask-image:var(--edge);
+  transition:background-color .25s ease;
+}
+.corner,.v-cap .round,.mood-arrow{--rim:#ffffff43}
+.movie-button{--rim:#ffffffaa}
+.film-control .gif-ring{--rim:#fffdf5ed}
+.play-link:hover span,.round:hover,#watch:is(:hover,:focus-visible) .movie-button,
+.film-control:is(:focus-visible,[aria-pressed=false]:hover) .gif-ring{--rim:var(--pink)}
+.mood-arrow:is(:hover,:focus-visible),.v-cap .round:is(:hover,:focus-visible),
+:is(.image-box,.kit-image):is(:hover,:focus-visible) .corner{--rim:#ffffff96}
 </style>
 </head>
 <body>
