@@ -698,28 +698,46 @@ body:has(dialog[open]){overflow:hidden}
 #look-two #outfit-title{font-size:min(3.4rem,10.2cqw);white-space:nowrap}
 @media(max-width:700px){#look-two.outfit{padding-top:30px}}
 
-/* Feather both edges of each circular outline at the rendered size. */
-.round,.play-link span,.film-control .gif-ring{position:relative}
-:where(.corner,.round,.mood-arrow,.movie-button,.play-link span,.film-control .gif-ring){
-  border-color:transparent!important;
-  --rim:#ffffff73;
+.v-rail,.v-cap,.v-track{display:flex;align-items:center}
+.v-rail,.v-cap{position:absolute;bottom:clamp(32px,5.4vh,68px)}
+.v-rail{left:4vw;gap:12px}
+.v-rail button{width:56px;height:70px;border:1px solid transparent;padding:3px;opacity:.62}
+.v-rail button:hover,.v-rail button[aria-pressed=true]{opacity:1;border-color:var(--pink)}
+.v-rail button img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.v-track{margin-left:12px;gap:12px;font-size:.78rem;letter-spacing:.13em;font-variant-numeric:tabular-nums;color:#a5a1a4}
+#v-index{color:var(--ink)}
+.v-track i{width:60px;height:1px;background:#ffffff3b}
+.v-track i:before{content:'';display:block;height:1px;background:var(--pink);width:var(--portrait-progress,50%);transition:width .35s var(--ease)}
+@media(max-width:1100px){.v-rail{left:1vw;gap:6px}.v-rail button{width:50px;height:62px}.v-track{gap:8px;margin-left:10px}.v-track i{width:36px}}
+@media(min-width:851px) and (max-height:800px){.v-rail{bottom:4.5svh}}
+@media(max-width:700px){
+.v-inner{padding-bottom:26px}
+.v-rail{position:relative;bottom:0;left:0;padding:0 var(--pad);margin-top:28px;gap:6px}
+.v-rail button{width:42px;height:52px;padding:2px}
+.v-cap{bottom:33px}.v-track{margin-left:12px;gap:9px}
 }
-:where(.corner,.round,.mood-arrow,.movie-button,.play-link span,.film-control .gif-ring)::before{
-  content:"";position:absolute;inset:-1px;pointer-events:none;
-  background-color:var(--rim);
-  --edge:radial-gradient(circle closest-side,transparent calc(100% - 2.25px),
-    #000b calc(100% - 1.4px),#000 calc(100% - 1.05px),
-    #000b calc(100% - .7px),transparent 100%);
-  -webkit-mask-image:var(--edge);mask-image:var(--edge);
-  transition:background-color .25s ease;
+@media(max-width:700px) and (max-height:725px){.v-inner{padding-bottom:16px}.v-rail{margin-top:17px}.v-cap{bottom:23px}}
+@media(max-width:370px){.v-track{margin-left:5px;gap:6px}.v-track i{width:24px}}
+
+#top .cover-stack .previous-portrait{
+ width:min(100%,92cqh);left:50%;transform:translateX(-50%);height:auto;
+ mask-image:linear-gradient(90deg,transparent,#0007 10%,black 30% 70%,#0007 90%,transparent);
 }
-.corner,.v-cap .round,.mood-arrow{--rim:#ffffff43}
-.movie-button{--rim:#ffffffaa}
-.film-control .gif-ring{--rim:#fffdf5ed}
-.play-link:hover span,.round:hover,#watch:is(:hover,:focus-visible) .movie-button,
-.film-control:is(:focus-visible,[aria-pressed=false]:hover) .gif-ring{--rim:var(--pink)}
-.mood-arrow:is(:hover,:focus-visible),.v-cap .round:is(:hover,:focus-visible),
-:is(.image-box,.kit-image):is(:hover,:focus-visible) .corner{--rim:#ffffff96}
+#top .cover-stack .new-portrait{transition:opacity 950ms ease-in-out;will-change:opacity}
+@media(max-width:700px){
+ #top .cover-stack .previous-portrait{left:56%;width:min(110%,83cqh)}
+}
+@media(max-width:370px){#top .v-cap{gap:5px}#top .v-cap .round{width:34px;height:34px}}
+
+@media(prefers-reduced-motion:reduce){#top .cover-stack .new-portrait{transition:none}}
+
+#top .v-copy .v-rail{position:static;display:flex;align-items:center;width:max-content;padding:0;margin:clamp(34px,calc(10svh - 14px),74px) 0 0;pointer-events:auto}
+#top .v-rail [data-cover]{display:block;flex:none;overflow:hidden}
+#top .v-rail img{display:block}
+@media(min-width:701px){#top .v-inner{padding-block:clamp(26px,6svh,74px) clamp(28px,5svh,64px)}}
+@media(max-width:700px){#top .v-copy .v-rail{margin-top:clamp(17px,3svh,28px)}}
+@media(max-height:650px) and (min-width:701px){#top .v-inner{min-height:calc(100svh - var(--top));padding-block:16px}#top .v-copy .v-rail{margin-top:20px}}
+@media(max-width:700px) and (max-height:630px){#top .v-inner{min-height:calc(100svh - var(--top))}}
 </style>
 </head>
 <body>
@@ -774,6 +792,7 @@ body:has(dialog[open]){overflow:hidden}
  <div id="top"><section class="hero velvet" aria-label="Morpheus cover">
   <button class="v-photo" data-zoom="cover" type="button" aria-label="Enlarge Morpheus portrait">
     <span class="cover-stack">
+      <img class="previous-portrait" fetchpriority="high" data-photo="look4" alt="Morpheus in the ARCHIVEFACTION trench coat" width="2477" height="3468" aria-hidden="true">
       <img class="new-portrait" data-photo="cover" alt="Morpheus" width="2477" height="3468" fetchpriority="high"></span>
 </button>
   <div class="v-inner">
@@ -789,14 +808,22 @@ body:has(dialog[open]){overflow:hidden}
         <a class="cta" href="#stylecard" data-start><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4.8c3.5-1.1 6.8-.6 10 1.5 3.2-2.1 6.5-2.6 10-1.5v14c-3.5-1.1-6.8-.6-10 1.5-3.2-2.1-6.5-2.6-10-1.5zM12 6.3v14"/></svg>Open demo</a>
         <a class="play-link" href="#video"><span><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" fill="currentColor" stroke="none"/></svg></span> Motion</a>
       </div>
+    <div class="v-rail">
+      <button data-cover="cover" aria-label="Show Morpheus portrait 01"><img data-photo="cover" alt=""></button>
+      <button data-cover="look4" aria-label="Show Morpheus portrait 02, ARCHIVEFACTION"><img data-photo="look4" alt=""></button>
+      <div class="v-track" aria-live="polite" aria-atomic="true"><span id="v-index">01</span><i aria-hidden="true"></i><span id="v-total">02</span></div>
     </div>
-    <div class="v-cap"><button class="round" data-zoom="cover" aria-label="Expand portrait"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
+    </div>
+    <div class="v-cap"><button class="round" id="cover-play" type="button" aria-label="Pause cover slideshow" title="Pause cover slideshow" data-playing="true">
+      <svg class="icon pause-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4.5v11M13 4.5v11" stroke-linecap="round" stroke-width="2.1"/></svg>
+      <svg class="icon start-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 4.5 15 10 6 15.5Z" fill="currentColor" stroke="none"/></svg>
+    </button><button class="round" data-zoom="cover" aria-label="Expand portrait"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
   </div>
 </section>
 </div>
  <section id="stylecard" class="wrap main-section" aria-labelledby="style-h">
     <div class="section-title">
-      <div><p class="kicker">Credits &amp; landmarks</p><h2 id="style-h">Extra Looks</h2></div>
+      <div><p class="kicker">Credits &amp; landmarks</p><h2 id="style-h">Extra Looks highlights</h2></div>
       <button data-zoom="vendor" class="text-link ad"><svg class="icon i-image" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.6"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l4.8-4.8 2.7 2.7L17 10l4 4"/></svg>Official AD</button>
     </div>
     
@@ -1308,6 +1335,50 @@ return {moodPhoto,outfitPics,showMood};
 const carousels=all('.outfit .mood-stage').map(makeCarousel);
 
 /* Image viewer */
+
+{
+ const buttons=all('.v-rail [data-cover]');
+ function selectCover(button){
+  const key=button.dataset.cover, index=buttons.indexOf(button);
+  buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+  $('.v-photo').classList.toggle('show-previous',index===1);
+  all('.v-photo img').forEach(img=>img.setAttribute('aria-hidden',String(img.dataset.photo!==key)));
+  all('#top [data-zoom]').forEach(el=>el.dataset.zoom=key);
+  $('#v-index').textContent=count(index+1);
+  $('.v-track').style.setProperty('--portrait-progress',(index+1)*50+'%');
+ }
+
+ const toggle=$('#cover-play'),dialog=$('#viewer'),pictures=all('#top .v-photo img');
+ let enabled=!reduced.matches,ready=false,timer=null,visible=true;
+ function sync(){
+  clearInterval(timer);
+  const label=enabled?'Pause cover slideshow':'Play cover slideshow';
+  toggle.dataset.playing=String(enabled);
+  toggle.title=label;toggle.setAttribute('aria-label',label);
+  if(ready&&enabled&&visible&&!document.hidden&&!dialog.open){
+   timer=setInterval(()=>{
+    if(!dialog.open&&!document.hidden)selectCover(buttons[0].getAttribute('aria-pressed')==='true'?buttons[1]:buttons[0]);
+   },3000);
+  }
+ }
+ buttons.forEach(button=>button.onclick=()=>{selectCover(button);sync()});
+ toggle.onclick=()=>{enabled=!enabled;sync()};
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pagehide',()=>clearInterval(timer));
+ window.addEventListener('pageshow',sync);
+ dialog.addEventListener('close',sync);
+ reduced.addEventListener?.('change',()=>{enabled=!reduced.matches;sync()});
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe($('#top'));
+ selectCover(buttons[0]);sync();
+ function start(){
+  if(ready||!pictures.every(p=>p.complete&&p.naturalWidth))return;
+  ready=true;sync();
+ }
+ Promise.all(pictures.map(p=>p.decode?p.decode():new Promise(resolve=>{
+   if(p.complete)resolve();else p.addEventListener('load',resolve,{once:true});
+ }))).then(start, start);
+
+}
 const gallery=['cover','look3','look4','look1','look2','vendor','hud','folder'];
 const labels=['Morpheus · Cover','Morpheus · Look 01 · 1/2','Morpheus · Look 01 · 2/2','Morpheus · Accessories · 1/2','Morpheus · Accessories · 2/2','Morpheus · Official AD','Stylecard HUD','Morpheus · Inventory folder'];
 const viewer=$('#viewer'),big=$('#big'),pan=$('.view-scroll'),magnify=$('#magnify');
